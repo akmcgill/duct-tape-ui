@@ -349,7 +349,7 @@ header.hero p{font-size:18px;color:var(--muted);max-width:54ch}
       <button class="send" id="send">↑</button>
     </div>
     <div class="cfoot">
-      <span id="cfootL">Nothing is saved until you ask for your readout</span>
+      <span id="cfootL">Prototype: nothing you type is saved or sent</span>
       <button id="btnRestart">Start over</button>
     </div>
   </div>
@@ -461,14 +461,14 @@ const Q = [
 ];
 
 const FAQ = [
+  {k:["data","privacy","private","secure","confidential","who can see","to my answers","save","store","gdpr","email","spam"],
+   a:"This is a prototype. Your answers stay in this browser tab. They aren't saved or sent to anyone, and they're gone when you refresh or close the page. GitHub hosts the page and Google supplies the fonts, so both see an ordinary web visit."},
   {k:["how long","how many questions","time","minutes","quick"],
    a:"Eight questions, about three minutes. You'll get your result on screen the moment you finish — there's no form to fill in first."},
   {k:["why","role","need my role","asking my role"],
    a:"So I can use language that matches your world rather than generic consulting-speak. An operations lead and a security lead are looking at the same risks through very different lenses."},
-  {k:["data","privacy","save","store","gdpr","email","spam"],
-   a:"Nothing leaves this conversation unless you ask for your readout to be sent. There's no email gate on the result itself."},
   {k:["skip","don't know","not sure","unsure","dunno"],
-   a:"You can pick the closest match and move on — the score is a directional read, not an audit. If a question genuinely doesn't apply, tell me and I'll note it."},
+   a:"You can pick the closest match and move on — the score is a directional read, not an audit."},
   {k:["cost","price","free","how much","pay"],
    a:"This part is free. If the result suggests it's worth going deeper, there's a paid working session at the end — but nothing here is gated behind it."},
   {k:["who are you","what is this","bot","human","real person"],
@@ -681,7 +681,6 @@ function renderResult(){
         <ul>${r.fired.map(f=>`<li><b>${f.name}</b> — ${f.dim} — forced system status to RED.</li>`).join("")}</ul></div>`:""}
       <div class="ractions">
         <button class="rbtn" id="ctaBook">Book a working session →</button>
-        <button class="rbtn ghost" id="ctaEmail">Email me this readout</button>
         <button class="rbtn ghost" id="ctaAgain">Run it again</button>
       </div>
     </div>
@@ -689,11 +688,6 @@ function renderResult(){
   msgs.appendChild(m); scroll();
 
   m.querySelector("#ctaAgain").onclick=()=>start();
-  m.querySelector("#ctaEmail").onclick=async()=>{
-    user("Email me this readout");
-    await say(`Sure — what's the best address? <span class="q">This is the only point where I ask for one</span>, and it's after you've already seen your result.`,600);
-    input.placeholder="you@company.com"; input.focus();
-  };
   m.querySelector("#ctaBook").onclick=async()=>{
     user("Book a working session");
     await say(`Based on your operational footprint, the next step is an executive interview workshop — a deeper diagnostic run with your leadership team to pressure-test these findings and map a sequence.`,700);
@@ -725,7 +719,7 @@ async function handleText(raw){
   if(S.step==="industry"){ document.querySelectorAll(".opts").forEach(o=>o.remove()); return pickIndustry(raw,null); }
 
   if(/@/.test(raw) && S.step==="result"){
-    return say(`Sent — your readout is on its way to <b>${raw}</b>. <b>[ Prototype ]</b> nothing was actually emailed.`,600);
+    return say(`This prototype can't send email. Nothing was sent, and your address wasn't saved.`,600);
   }
 
   const hit = FAQ.find(f=>f.k.some(k=>t.includes(k)));
